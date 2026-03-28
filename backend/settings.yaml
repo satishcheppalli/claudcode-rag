@@ -1,0 +1,86 @@
+azure:
+  # Key Vault URL is NOT stored here — set the AZURE_KEY_VAULT_URL environment
+  # variable in Azure App Service Application Settings (or local shell).
+  # This is the only setting that cannot live inside Key Vault itself.
+  openai:
+    endpoint_secret_name: "azure-openai-endpoint"
+    api_key_secret_name: "azure-openai-api-key"
+    embedding_model_secret_name: "azure-openai-embedding-model"
+    chat_model_secret_name: "azure-openai-chat-model"
+    vision_model_secret_name: "azure-openai-vision-model"
+    api_version_secret_name: "azure-openai-api-version"
+  storage:
+    connection_string_secret_name: "azure-storage-connection-string"
+    container_name: "rag-documents"
+  search:
+    endpoint_secret_name: "azure-search-endpoint"
+    api_key_secret_name: "azure-search-api-key"
+    index_prefix: "rag-index"
+  table_storage:
+    analytics_table: "raganalytics"
+    feedback_table: "ragfeedback"
+    audit_table: "ragauditlog"
+    top_searches_table: "ragtopsearches"
+    ratelimit_table: "ragratelimits"
+
+auth:
+  jwt_secret_name: "jwt-signing-secret"
+  jwt_expiry_hours: 4
+  admin_jwt_expiry_hours: 2
+  teams_secret_name: "app-teams"
+  admin_password_secret_name: "admin-password"
+  admin_rate_limit_attempts: 5
+  admin_rate_limit_window_minutes: 15
+  admin_lockout_attempts: 10
+  admin_lockout_duration_hours: 1
+
+features:
+  chunk_size: 512
+  chunk_overlap: 50
+  max_results_per_query: 5
+  max_file_size_mb: 50
+  conversation_history_turns: 6
+  suggested_followups_count: 3
+  active_user_window_minutes: 30
+  stats_refresh_interval_seconds: 60
+  default_welcome_message: "Hello, I'm your AI assistant"
+  default_show_sources: "true"
+  default_max_results: 5
+  default_top_searches_count: 5
+  top_searches_max_count: 20
+  trending_multiplier: 1.5
+  trending_min_count: 3
+  suppression_thumbs_down_threshold: 0.6
+  suppression_min_feedback_count: 5
+  privacy_filter_enabled: true
+
+supported_file_types:
+  - .pdf
+  - .docx
+  - .doc
+  - .pptx
+  - .ppt
+  - .jpg
+  - .jpeg
+  - .png
+  - .gif
+  - .bmp
+  - .tiff
+  - .svg
+
+response:
+  system_prompt_template: |
+    You are a warm, encouraging, and knowledgeable AI assistant.
+    The user's name is {user_name}. Address them by name occasionally.
+    Answer using ONLY the provided context from this team's documents.
+    If the answer is not found in the context, say so warmly and
+    encourage the user to rephrase or ask something else.
+    Always end with a friendly invitation to continue.
+    Be professional yet warm. When the question involves architecture,
+    system design, or workflows, and the context supports it, generate
+    a Mermaid.js diagram in a ```mermaid block alongside your explanation.
+    After your answer, generate exactly {followups_count} follow-up
+    questions in a ```followups block:
+    ```followups ["Q1?","Q2?","Q3?"] ```
+  temperature: 0.3
+  max_tokens: 1200

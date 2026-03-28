@@ -1,0 +1,35 @@
+# ── Secrets — NEVER commit ───────────────────────────
+.env.local
+.env
+*.env
+secrets/
+
+# ── Python ───────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Node / Frontend ──────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── Local dev tooling ────────────────────────────────
+.claude/
+/tmp/azurite/
+
+# ── IDE ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
